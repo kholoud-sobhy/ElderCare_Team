@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElderCare</title>
+
+    <script src="js/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/senior.css">
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body data-roles="senior" data-senior-page>
+
+<header class="sn-top">
+    <a href="senior.html" class="logo">
+        <span class="logo-icon">+</span>
+        <span>Elder<span>Care</span></span>
+    </a>
+
+    <div class="sn-tools">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">☾</button>
+        <button type="button" class="icon-btn" data-lang-toggle aria-label="Change language">AR</button>
+        <a href="dashboard.html" class="sn-small" data-i18n="senior.full">Full view</a>
+        <button type="button" class="sn-small" id="logoutBtn" data-i18n="dash.nav.logout">Log Out</button>
+    </div>
+</header>
+
+<main class="sn-main">
+
+    <section class="sn-hello">
+        <span class="sn-wave" aria-hidden="true">👋</span>
+        <div class="sn-hello-text">
+            <h1><span data-i18n="senior.hello">Hello,</span> <span id="snName"></span></h1>
+            <p id="snDate"></p>
+        </div>
+        <button type="button" class="speak-btn big" id="helloSpeak" data-i18n-aria="a11y.listen" aria-label="Listen">🔊</button>
+    </section>
+
+    <!-- الأيقونات الكبيرة -->
+    <section class="sn-grid">
+
+        <article class="tile tile-sos">
+            <a class="tile-main" href="sos.html">
+                <span class="tile-icon anim-bounce" aria-hidden="true">🚨</span>
+                <span class="tile-label speak-me" data-i18n="senior.t.sos">Emergency</span>
+            </a>
+            <div class="tile-tools">
+                <button type="button" class="speak-btn" data-speak="senior.t.sos.say" data-i18n-aria="a11y.listen" aria-label="Listen">🔊</button>
+                <button type="button" class="guide-btn" data-guide="sos" data-i18n-aria="guide.how" aria-label="Show me how">❓</button>
+            </div>
+        </article>
+
+        <article class="tile">
+            <a class="tile-main" href="#meds">
+                <span class="tile-icon anim-bounce" aria-hidden="true">💊</span>
+                <span class="tile-label speak-me" data-i18n="senior.t.meds">My medicines</span>
+            </a>
+            <div class="tile-tools">
+                <button type="button" class="speak-btn" data-speak="senior.t.meds.say" data-i18n-aria="a11y.listen" aria-label="Listen">🔊</button>
+                <button type="button" class="guide-btn" data-guide="meds" data-i18n-aria="guide.how" aria-label="Show me how">❓</button>
+            </div>
+        </article>
+
+        <article class="tile">
+            <a class="tile-main" href="#family">
+                <span class="tile-icon anim-shake" aria-hidden="true">📞</span>
+                <span class="tile-label speak-me" data-i18n="senior.t.family">Call my family</span>
+            </a>
+            <div class="tile-tools">
+                <button type="button" class="speak-btn" data-speak="senior.t.family.say" data-i18n-aria="a11y.listen" aria-label="Listen">🔊</button>
+                <button type="button" class="guide-btn" data-guide="call" data-i18n-aria="guide.how" aria-label="Show me how">❓</button>
+            </div>
+        </article>
+
+        <article class="tile">
+            <a class="tile-main" href="complaint.html">
+                <span class="tile-icon anim-tap" aria-hidden="true">🎤</span>
+                <span class="tile-label speak-me" data-i18n="senior.t.complaint">Voice complaint</span>
+            </a>
+            <div class="tile-tools">
+                <button type="button" class="speak-btn" data-speak="senior.t.complaint.say" data-i18n-aria="a11y.listen" aria-label="Listen">🔊</button>
+                <button type="button" class="guide-btn" data-guide="complaint" data-i18n-aria="guide.how" aria-label="Show me how">❓</button>
+            </div>
+        </article>
+
+        <article class="tile">
+            <a class="tile-main" href="appointments.html">
+                <span class="tile-icon anim-wave" aria-hidden="true">📅</span>
+                <span class="tile-label speak-me" data-i18n="senior.t.appts">My appointments</span>
+            </a>
+            <div class="tile-tools">
+                <button type="button" class="speak-btn" data-speak="senior.t.appts.say" data-i18n-aria="a11y.listen" aria-label="Listen">🔊</button>
+            </div>
+        </article>
+
+        <article class="tile">
+            <a class="tile-main" href="services.html">
+                <span class="tile-icon anim-bounce" aria-hidden="true">🩺</span>
+                <span class="tile-label speak-me" data-i18n="senior.t.services">Request help</span>
+            </a>
+            <div class="tile-tools">
+                <button type="button" class="speak-btn" data-speak="senior.t.services.say" data-i18n-aria="a11y.listen" aria-label="Listen">🔊</button>
+            </div>
+        </article>
+
+    </section>
+
+    <!-- أدوية اليوم -->
+    <section class="sn-section" id="meds">
+        <div class="sn-section-head">
+            <span class="sn-section-icon" aria-hidden="true">💊</span>
+            <h2 class="speak-me" data-i18n="senior.meds.title">Today's medicines</h2>
+            <button type="button" class="speak-btn" data-speak="senior.t.meds.say" data-i18n-aria="a11y.listen" aria-label="Listen">🔊</button>
+            <button type="button" class="guide-btn" data-guide="meds" data-i18n-aria="guide.how" aria-label="Show me how">❓</button>
+        </div>
+        <div id="snDue" class="due-banner" role="alert" hidden></div>
+        <div id="snMeds"></div>
+    </section>
+
+    <!-- أهلي -->
+    <section class="sn-section" id="family">
+        <div class="sn-section-head">
+            <span class="sn-section-icon" aria-hidden="true">👨‍👩‍👧</span>
+            <h2 class="speak-me" data-i18n="senior.family.title">My family</h2>
+            <button type="button" class="speak-btn" data-speak="senior.t.family.say" data-i18n-aria="a11y.listen" aria-label="Listen">🔊</button>
+            <button type="button" class="guide-btn" data-guide="call" data-i18n-aria="guide.how" aria-label="Show me how">❓</button>
+        </div>
+        <div id="snFamily"></div>
+    </section>
+
+</main>
+
+<script src="js/i18n.js"></script>
+<script src="js/access.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/connections.js"></script>
+<script src="js/notifications-service.js"></script>
+<script src="js/sos-core.js"></script>
+<script src="js/guide.js"></script>
+<script src="js/auth-guard.js"></script>
+<script src="js/senior.js"></script>
+</body>
+</html>

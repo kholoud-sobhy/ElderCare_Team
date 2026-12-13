@@ -1,0 +1,72 @@
+.page-hero {
+  padding: 80px 0 60px;
+  text-align: center;
+  background: linear-gradient(120deg, var(--primary-soft), var(--bg));
+}
+.page-hero h1 {
+  font-family: "Manrope", sans-serif;
+  color: var(--heading);
+  font-size: clamp(32px, 5vw, 50px);
+  line-height: 1.2;
+  max-width: 720px;
+  margin: 0 auto 16px;
+}
+.page-hero p { max-width: 560px; margin: 0 auto 28px; color: var(--muted); font-size: 16px; }
+
+.services-grid-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1100px) { .services-grid-3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 650px)  { .services-grid-3 { grid-template-columns: 1fr; } }
+
+.service-card p { font-size: 14px; }
+button.service-link { background: none; border: 0; padding: 0; cursor: pointer; font-size: 14px; }
+button.btn-primary { border: 0; cursor: pointer; }
+button.btn-secondary { cursor: pointer; }
+
+[hidden] { display: none !important; }
+
+/* Modal */
+.svc-modal {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(10, 25, 33, .6);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px; overflow-y: auto;
+}
+.svc-modal.show { display: flex; }
+
+.svc-modal-card {
+  background: var(--surface); color: var(--text);
+  width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
+  border-radius: 18px; padding: 28px; box-shadow: var(--shadow-hover);
+}
+.svc-modal-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+.svc-modal-head h2 { font-family: "Manrope", sans-serif; color: var(--heading); font-size: 24px; }
+.svc-close {
+  width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--surface-2); color: var(--text); font-size: 24px;
+}
+
+.svc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.svc-form .full { grid-column: 1 / -1; }
+.svc-field { display: flex; flex-direction: column; gap: 8px; }
+.svc-field label { font-size: 14px; font-weight: 700; color: var(--heading); }
+.svc-field input, .svc-field select, .svc-field textarea {
+  width: 100%; padding: 13px; font: inherit; font-size: 14px;
+  border: 1px solid var(--border); border-radius: 10px; outline: none;
+  background: var(--surface-2); color: var(--text);
+}
+.svc-field input:focus, .svc-field select:focus, .svc-field textarea:focus {
+  border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+.svc-message { min-height: 20px; font-size: 13px; color: var(--danger); }
+.svc-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+@media (max-width: 560px) { .svc-form { grid-template-columns: 1fr; } }
+
+.toast {
+  position: fixed; bottom: 24px; left: 50%; z-index: 3000;
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  background: var(--heading); color: var(--bg);
+  padding: 14px 22px; border-radius: 12px; font-size: 14px; font-weight: 600;
+  box-shadow: var(--shadow-hover); transition: .3s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }

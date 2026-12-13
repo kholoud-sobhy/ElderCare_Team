@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ElderCare</title>
+
+    <script src="js/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body>
+
+<aside class="sidebar" id="sidebar">
+
+    <a href="dashboard.html" class="logo">
+        <span class="logo-icon">E</span>
+        <span>ElderCare</span>
+    </a>
+<a href="complaint.html" class="nav-link"><span>🎤</span> <span class="lbl" data-i18n="senior.t.complaint">Voice complaint</span></a>
+    <div class="sidebar-label" data-i18n="dash.menu">MAIN MENU</div>
+
+    <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-link active"><span>▦</span> <span class="lbl" data-i18n="dash.nav.dashboard">Dashboard</span></a>
+        <a href="#medications" class="nav-link"><span>♧</span> <span class="lbl" data-i18n="dash.nav.meds">Medications</span></a>
+        <a href="#family" class="nav-link"><span>♡</span> <span class="lbl" data-i18n="dash.nav.family">Family</span></a>
+        <a href="services.html" class="nav-link"><span>✚</span> <span class="lbl" data-i18n="dash.nav.services">Care Services</span></a>
+        <a href="appointments.html" class="nav-link"><span>▣</span> <span class="lbl" data-i18n="dash.nav.appts">Appointments</span></a>
+    </nav>
+
+    <div class="sidebar-label" data-i18n="dash.account">ACCOUNT</div>
+
+    <nav class="sidebar-nav">
+        <a href="#profile" class="nav-link"><span>♙</span> <span class="lbl" data-i18n="dash.nav.profile">My Profile</span></a>
+        <button class="nav-link logout-btn" id="logoutBtn"><span>↪</span> <span class="lbl" data-i18n="dash.nav.logout">Log Out</span></button>
+    </nav>
+
+    <div class="sidebar-help">
+        <div class="help-icon">♡</div>
+        <h4 data-i18n="dash.help.t">We're here for you</h4>
+        <p data-i18n="dash.help.d">Need help? Our care team is always ready to assist.</p>
+        <a href="contact.html" data-i18n="dash.help.link">Contact Support</a>
+    </div>
+
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+
+        <div class="page-name">
+            <span data-i18n="dash.workspace">Workspace</span>
+            <h2 data-i18n="dash.nav.dashboard">Dashboard</h2>
+        </div>
+
+        <div class="topbar-right">
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">☾</button>
+            <button type="button" class="icon-btn" data-lang-toggle aria-label="Change language">AR</button>
+           <a href="notifications.html" class="notification-btn" aria-label="Notifications">
+    ♧<span class="notif-badge" data-notif-badge hidden>0</span>
+</a>
+    <div class="user-mini">
+                <div class="avatar" id="userAvatar">U</div>
+                <div>
+                    <h4 id="topUserName">User</h4>
+                    <span id="topUserType">Member</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="dashboard-container">
+
+        <div class="welcome-section">
+            <div>
+                <span class="welcome-tag" data-i18n="dash.welcome.tag">YOUR PERSONAL CARE SPACE</span>
+                <h1><span class="hi" data-i18n="dash.welcome.hi">Welcome back,</span> <span id="welcomeName">User</span>!</h1>
+                <p data-i18n="dash.welcome.sub">Let's make today a healthier and happier day.</p>
+            </div>
+            <div class="welcome-decoration"><span>♡</span></div>
+        </div>
+
+        <section class="overview-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-subtitle" data-i18n="dash.ov.sub">YOUR OVERVIEW</span>
+                    <h2 data-i18n="dash.ov.t">Care at a glance</h2>
+                </div>
+            </div>
+
+            <div class="overview-grid">
+                <article class="overview-card">
+                    <div class="card-icon mint">✚</div>
+                    <div>
+                        <p data-i18n="dash.ov1.p">Medication Schedule</p>
+                        <h3 data-i18n="dash.ov1.h">Stay on track</h3>
+                        <span data-i18n="dash.ov1.d">Manage your daily medications</span>
+                    </div>
+                    <a href="#medications" class="card-arrow">→</a>
+                </article>
+
+                <article class="overview-card">
+                    <div class="card-icon blue">♡</div>
+                    <div>
+                        <p data-i18n="dash.ov2.p">Family Connection</p>
+                        <h3 data-i18n="dash.ov2.h">Stay connected</h3>
+                        <span data-i18n="dash.ov2.d">Keep your loved ones close</span>
+                    </div>
+                    <a href="#family" class="card-arrow">→</a>
+                </article>
+
+                <article class="overview-card">
+                    <div class="card-icon purple">✚</div>
+                    <div>
+                        <p data-i18n="dash.ov3.p">Care Services</p>
+                        <h3 data-i18n="dash.ov3.h">We're here to help</h3>
+                        <span data-i18n="dash.ov3.d">Explore available care services</span>
+                    </div>
+                    <a href="services.html" class="card-arrow">→</a>
+                </article>
+            </div>
+        </section>
+
+        <div class="dashboard-grid">
+
+            <section class="content-panel medication-panel" id="medications">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-subtitle" data-i18n="dash.daily">DAILY HEALTH</span>
+                        <h2 data-i18n="med.title">Medication Schedule</h2>
+                    </div>
+                    <button class="primary-btn add-medication-btn" id="addMedicationBtn" data-i18n="med.add">+ Add Medication</button>
+                </div>
+
+                <div class="reminder-settings">
+                    <div>
+                        <h3 data-i18n="med.notif.t">Browser Notifications</h3>
+                        <p data-i18n="med.notif.d">Allow notifications to receive medication reminders.</p>
+                        <span id="notificationStatus"></span>
+                    </div>
+                    <button type="button" class="notification-enable-btn" id="enableNotificationsBtn" data-i18n="med.notif.btn">Enable Notifications</button>
+                </div>
+
+                <div id="reminderBanner" class="reminder-banner" aria-live="polite" hidden></div>
+
+                <div class="medication-owner-selector" id="medicationOwnerWrapper" hidden>
+                    <label for="medicationOwnerSelect" data-i18n="med.owner.label">Select Senior Account</label>
+                    <select id="medicationOwnerSelect"></select>
+                    <p data-i18n="med.owner.hint">Select whose medication schedule you want to manage.</p>
+                </div>
+
+                <div id="medicationList" class="medication-list"></div>
+
+                <div id="emptyMedication" class="empty-state">
+                    <div class="empty-icon">✚</div>
+                    <h3 data-i18n="med.empty.t">No medications added yet</h3>
+                    <p data-i18n="med.empty.d">Your medication schedule will appear here when you add your medicines.</p>
+                </div>
+
+            </section>
+
+            <section class="content-panel profile-panel" id="profile">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-subtitle" data-i18n="prof.sub">YOUR ACCOUNT</span>
+                        <h2 data-i18n="dash.nav.profile">My Profile</h2>
+                    </div>
+                </div>
+
+                <div class="profile-avatar" id="profileAvatar">U</div>
+                <h3 class="profile-name" id="profileName">User Name</h3>
+                <p class="profile-type" id="profileType">Member</p>
+
+                <div class="profile-details">
+                    <div>
+                        <span data-i18n="auth.email">Email Address</span>
+                        <strong id="profileEmail">-</strong>
+                    </div>
+                    <div>
+                        <span data-i18n="prof.type">Account Type</span>
+                        <strong id="profileAccountType">-</strong>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Add Medication Modal -->
+        <div class="modal-overlay" id="medicationModal">
+            <div class="medication-modal-content">
+
+                <div class="modal-heading">
+                    <div>
+                        <span class="section-subtitle" data-i18n="dash.daily">DAILY HEALTH</span>
+                        <h2 data-i18n="med.modal.t">Add New Medication</h2>
+                        <p data-i18n="med.modal.d">Enter your medication details below.</p>
+                    </div>
+                    <button type="button" id="closeMedicationModal" class="modal-close" aria-label="Close">&times;</button>
+                </div>
+
+                <form id="medicationForm">
+
+                    <div class="form-group">
+                        <label for="medicineName" data-i18n="med.name">Medication Name</label>
+                        <input type="text" id="medicineName" required data-i18n-placeholder="med.namePh" placeholder="e.g. Vitamin D">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="medicineDose" data-i18n="med.dose">Dosage</label>
+                        <input type="text" id="medicineDose" required data-i18n-placeholder="med.dosePh" placeholder="e.g. 1 tablet">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="medicineTime" data-i18n="med.time">Reminder Time</label>
+                        <input type="time" id="medicineTime" required>
+                    </div>
+                    <!-- جديد -->
+<div class="form-group">
+    <label for="medScheduleType">نوع مواعيد الدواء</label>
+    <select id="medScheduleType" name="scheduleType">
+        <option value="once">مرة واحدة في اليوم (في وقت محدد)</option>
+        <option value="interval">أكثر من مرة في اليوم (كل كام ساعة)</option>
+    </select>
+</div>
+
+<div class="form-group" id="medIntervalGroup" style="display: none;">
+    <label for="medIntervalHours">يرن كل كام ساعة؟</label>
+    <input type="number" id="medIntervalHours" name="intervalHours" min="1" max="24" placeholder="مثلاً: 3">
+</div>
+                    <div class="form-group">
+                        <label for="medicineNotes" data-i18n="med.notes">Notes (Optional)</label>
+                        <textarea id="medicineNotes" data-i18n-placeholder="med.notesPh" placeholder="Additional instructions..."></textarea>
+                    </div>
+
+                    <p id="medicationMessage" class="form-message"></p>
+
+                    <div class="modal-actions">
+                        <button type="button" id="cancelMedication" class="cancel-btn" data-i18n="common.cancel">Cancel</button>
+                        <button type="submit" class="primary-btn" data-i18n="med.saveBtn">Save Medication</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+        <!-- Family Connection -->
+        <section class="family-section" id="family">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-subtitle" data-i18n="fam.sub">FAMILY CARE</span>
+                    <h2 data-i18n="fam.title">Family Connection</h2>
+                    <p data-i18n="fam.desc">Stay connected and manage your loved one's care together.</p>
+                </div>
+            </div>
+
+            <!-- Senior view -->
+            <div class="family-panel" id="seniorFamilyPanel">
+
+                <div class="family-card">
+                    <div class="family-card-heading">
+                        <div>
+                            <span class="section-subtitle" data-i18n="fam.share">SHARE YOUR CARE</span>
+                            <h3 data-i18n="fam.invite.t">Invite Your Family</h3>
+                            <p data-i18n="fam.invite.d">Share your invitation code with your family members.</p>
+                        </div>
+                        <div class="family-icon">♡</div>
+                    </div>
+
+                    <div class="invitation-code-box">
+                        <span data-i18n="fam.code.label">Your Invitation Code</span>
+                        <h2 id="invitationCode"></h2>
+                        <div class="invitation-actions">
+                            <button type="button" class="primary-btn" id="generateCodeBtn" data-i18n="fam.gen">Generate Code</button>
+                            <button type="button" class="cancel-btn" id="copyCodeBtn" data-i18n="fam.copy" disabled>Copy Code</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="family-card">
+                    <div class="family-card-heading">
+                        <div>
+                            <span class="section-subtitle" data-i18n="fam.team.sub">YOUR SUPPORT TEAM</span>
+                            <h3 data-i18n="fam.team.t">Connected Care Team</h3>
+                            <p data-i18n="fam.team.d">Family members and caregivers connected to your account.</p>
+                        </div>
+                    </div>
+                    <div id="connectedFamilyList" class="connected-family-list"></div>
+                </div>
+
+            </div>
+
+            <!-- Family / caregiver view -->
+            <div class="family-panel" id="familyMemberPanel">
+
+                <div class="family-card">
+                    <div class="family-card-heading">
+                        <div>
+                            <span class="section-subtitle" data-i18n="fam.connect.sub">CONNECT WITH FAMILY</span>
+                            <h3 id="connectionHeading"></h3>
+                            <p id="connectionDescription"></p>
+                        </div>
+                        <div class="family-icon">♡</div>
+                    </div>
+
+                    <form id="connectFamilyForm">
+                        <div class="form-group">
+                            <label for="familyInvitationInput" data-i18n="fam.code.input">Invitation Code</label>
+                            <input type="text" id="familyInvitationInput" required data-i18n-placeholder="fam.code.ph" placeholder="Enter invitation code">
+                        </div>
+
+                        <p id="familyConnectionMessage" class="form-message" aria-live="polite"></p>
+
+                        <button type="submit" class="primary-btn" data-i18n="fam.connect.btn">Connect to Senior</button>
+                    </form>
+                </div>
+
+                <div class="family-card">
+                    <div class="family-card-heading">
+                        <div>
+                            <span class="section-subtitle" data-i18n="fam.mon.sub">FAMILY MONITORING</span>
+                            <h3 id="connectedSeniorsHeading"></h3>
+                            <p data-i18n="fam.mon.d">Manage and follow your loved ones' care.</p>
+                        </div>
+                    </div>
+                    <div id="connectedSeniorsList" class="connected-family-list"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Appointments (صفحة مستقلة) -->
+        <section class="appointments-section" id="appointments">
+            <div class="section-heading">
+                <div>
+                    <span class="section-subtitle" data-i18n="dash.appt.sub">YOUR HEALTH JOURNEY</span>
+                    <h2 data-i18n="dash.appt.t">My Appointments</h2>
+                    <p data-i18n="dash.appt.d">Organize and manage your upcoming medical appointments.</p>
+                </div>
+            </div>
+
+            <div class="appointments-card">
+                <div class="appointments-header">
+                    <div>
+                        <h3 data-i18n="dash.appt.card.t">Manage your appointments</h3>
+                        <p data-i18n="dash.appt.card.d">Add, edit and track every medical visit in one place.</p>
+                    </div>
+                    <a href="appointments.html" class="primary-btn" style="display:inline-block;margin-top:0" data-i18n="dash.appt.open">Open Appointments</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section class="services-section" id="services">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-subtitle" data-i18n="dash.svc.sub">PERSONALIZED SUPPORT</span>
+                    <h2 data-i18n="dash.svc.t">Explore Care Services</h2>
+                </div>
+            </div>
+
+            <div class="services-grid">
+
+                <article class="service-card">
+                    <div class="service-icon mint">✚</div>
+                    <h3 data-i18n="home.svc4.t">Home Healthcare</h3>
+                    <p data-i18n="dash.svc1.d">Professional healthcare support in the comfort of your home.</p>
+                    <a href="services.html"><span data-i18n="dash.explore">Explore Service</span> <span class="arrow">→</span></a>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon blue">♡</div>
+                    <h3 data-i18n="home.svc3.t">Family Monitoring</h3>
+                    <p data-i18n="dash.svc2.d">Stay connected with family members and share care updates.</p>
+                    <a href="#family"><span data-i18n="dash.explore">Explore Service</span> <span class="arrow">→</span></a>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon purple">◷</div>
+                    <h3 data-i18n="dash.svc3.t">Medication Reminders</h3>
+                    <p data-i18n="dash.svc3.d">Keep track of your medicines and daily medication routine.</p>
+                    <a href="#medications"><span data-i18n="dash.explore">Explore Service</span> <span class="arrow">→</span></a>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon orange">!</div>
+                    <h3 data-i18n="home.svc2.t">Emergency Assistance</h3>
+                    <p data-i18n="dash.svc4.d">Find important emergency support information when needed.</p>
+                    <a href="services.html"><span data-i18n="dash.explore">Explore Service</span> <span class="arrow">→</span></a>
+                </article>
+
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            <p data-i18n="dash.foot">© 2026 ElderCare. Made with care, for better living.</p>
+        </footer>
+
+    </section>
+</main>
+<script src="js/dashboard.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/access.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/connections.js"></script>
+<script src="js/notifications-service.js"></script>
+<script src="js/sos-core.js"></script>
+<script src="js/guide.js"></script></body>
+</html>

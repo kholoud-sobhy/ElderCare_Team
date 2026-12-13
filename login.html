@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | ElderCare</title>
+
+    <script src="js/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body class="auth-page">
+<main class="auth-container">
+
+    <section class="auth-welcome">
+        <a href="index.html" class="logo auth-logo">
+            <span class="logo-icon">+</span>
+            <span>Elder<span>Care</span></span>
+        </a>
+
+        <div class="welcome-content">
+            <span class="auth-label" data-i18n="login.label">WELCOME BACK</span>
+
+            <h1>
+                <span class="line1" data-i18n="login.h1a">Care begins with</span>
+                <span data-i18n="login.h1b">connection.</span>
+            </h1>
+
+            <p data-i18n="login.p">Your care journey continues here. Stay connected with the people and services that make everyday care easier.</p>
+
+            <div class="welcome-note">
+                <span>♡</span>
+                <div>
+                    <strong data-i18n="login.note.t">Because every moment matters.</strong>
+                    <small data-i18n="login.note.d">Supporting care, one day at a time.</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="welcome-decoration decoration-a"></div>
+        <div class="welcome-decoration decoration-b"></div>
+
+        <p class="welcome-footer" data-i18n="foot.rights">© 2026 ElderCare. All rights reserved.</p>
+    </section>
+
+    <section class="auth-form-section">
+
+        <div class="page-tools">
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">☾</button>
+            <button type="button" class="icon-btn" data-lang-toggle aria-label="Change language">AR</button>
+        </div>
+
+        <div class="auth-form-wrapper">
+
+            <a href="index.html" class="back-home" data-i18n="auth.back">← Back to Home</a>
+
+            <div class="form-heading">
+                <span class="section-label" data-i18n="login.account">YOUR ACCOUNT</span>
+                <h2 data-i18n="login.title">Welcome Back!</h2>
+                <p data-i18n="login.sub">Please enter your details to sign in.</p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="email" data-i18n="auth.email">Email Address</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required
+                           data-i18n-placeholder="auth.emailPh" placeholder="Enter your email address">
+                </div>
+
+                <div class="form-group">
+                    <label for="password" data-i18n="auth.password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password" autocomplete="current-password" required
+                               data-i18n-placeholder="auth.passPh" placeholder="Enter your password">
+                        <button type="button" class="toggle-password" id="togglePassword"
+                                data-i18n="auth.show">Show</button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-option">
+                        <input type="checkbox" name="remember">
+                        <span data-i18n="auth.remember">Remember me</span>
+                    </label>
+                    <!-- جديد -->
+<a href="#forgot" id="forgotPasswordLink" class="forgot-link" data-i18n="auth.forgot">Forgot Password?</a>                </div>
+
+                <button type="submit" class="auth-submit">
+                    <span data-i18n="auth.signIn">Sign In</span><span>→</span>
+                </button>
+
+                <p class="form-message" id="formMessage"></p>
+            </form>
+
+            <div class="auth-divider"><span data-i18n="auth.newTo">New to ElderCare?</span></div>
+
+            <p class="signup-prompt">
+                <span data-i18n="auth.noAccount">Don't have an account?</span>
+                <a href="register.html" data-i18n="auth.createLink">Create Account</a>
+            </p>
+        </div>
+    </section>
+<!-- Forgot Password Modal جديد -->
+<div class="modal-overlay" id="forgotModal" style="display:none;position:fixed;inset:0;background:rgba(15,46,61,0.55);justify-content:center;align-items:center;padding:20px;z-index:3000;">
+    <div class="modal-card" style="width:100%;max-width:440px;padding:24px;border-radius:16px;background:var(--surface,#fff);color:var(--text,#33474f);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <h3 style="margin:0;">استعادة كلمة المرور</h3>
+            <button type="button" id="closeForgotModal" aria-label="Close" style="border:none;background:transparent;font-size:22px;cursor:pointer;">×</button>
+        </div>
+
+        <form id="forgotPasswordForm">
+            <div class="form-group" style="margin-bottom:14px;">
+                <label for="forgotEmail">البريد الإلكتروني المسجل</label>
+                <input type="email" id="forgotEmail" required placeholder="example@email.com" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border,#ccc);">
+            </div>
+
+            <div class="form-group" style="margin-bottom:14px;">
+                <label for="newPasswordInput">كلمة المرور الجديدة</label>
+                <input type="password" id="newPasswordInput" required minlength="6" placeholder="••••••••" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border,#ccc);">
+            </div>
+
+            <p id="forgotMessage" style="min-height:20px;font-size:13px;margin:8px 0;"></p>
+
+            <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
+                <button type="button" id="cancelForgotBtn" class="secondary-btn">إلغاء</button>
+                <button type="submit" class="primary-btn">تحديث كلمة المرور</button>
+            </div>
+        </form>
+    </div>
+</div>
+</main>
+
+<script src="js/i18n.js"></script>
+<script src="js/access.js"></script>
+<script src="js/login.js"></script>
+<!-- جديد -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const trigger = document.getElementById("forgotPasswordLink") || document.querySelector(".forgot-link");
+    const modal = document.getElementById("forgotModal");
+    const form = document.getElementById("forgotPasswordForm");
+    const closeBtn = document.getElementById("closeForgotModal");
+    const cancelBtn = document.getElementById("cancelForgotBtn");
+    const msgEl = document.getElementById("forgotMessage");
+    const emailInput = document.getElementById("forgotEmail");
+    const newPassInput = document.getElementById("newPasswordInput");
+
+    function openModal(e) {
+        if (e) e.preventDefault();
+        if (!modal) return;
+        if (msgEl) msgEl.textContent = "";
+        if (form) form.reset();
+        modal.style.display = "flex";
+        modal.classList.add("show");
+    }
+
+    function closeModal() {
+        if (!modal) return;
+        modal.style.display = "none";
+        modal.classList.remove("show");
+    }
+
+    trigger?.addEventListener("click", openModal);
+    closeBtn?.addEventListener("click", closeModal);
+    cancelBtn?.addEventListener("click", closeModal);
+    modal?.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+    });
+
+    form?.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const email = String(emailInput?.value || "").trim().toLowerCase();
+        const newPass = String(newPassInput?.value || "");
+
+        if (!email || newPass.length < 6) {
+            if (msgEl) msgEl.textContent = "أدخلي بريد إلكتروني صحيح وكلمة مرور 6 أحرف على الأقل.";
+            return;
+        }
+
+        let users = [];
+        try {
+            users = JSON.parse(localStorage.getItem("elderCareUsers") || "[]");
+            if (!Array.isArray(users)) users = [];
+        } catch (err) {
+            users = [];
+        }
+
+        const idx = users.findIndex(u => String(u.email || "").trim().toLowerCase() === email);
+        if (idx === -1) {
+            if (msgEl) msgEl.textContent = "هذا البريد الإلكتروني غير مسجل في النظام.";
+            return;
+        }
+
+        users[idx].password = newPass;
+        localStorage.setItem("elderCareUsers", JSON.stringify(users));
+
+        if (msgEl) msgEl.textContent = "تم تحديث كلمة المرور بنجاح! يمكنك تسجيل الدخول الآن.";
+        setTimeout(closeModal, 1200);
+    });
+});
+</script>
+</body>
+</html>

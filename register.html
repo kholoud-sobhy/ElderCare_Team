@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | ElderCare</title>
+
+    <script src="js/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body class="auth-page register-page">
+<main class="auth-container">
+
+    <section class="auth-welcome">
+        <a href="index.html" class="logo auth-logo">
+            <span class="logo-icon">+</span>
+            <span>Elder<span>Care</span></span>
+        </a>
+
+        <div class="welcome-content">
+            <span class="auth-label" data-i18n="reg.label">JOIN ELDERCARE</span>
+
+            <h1>
+                <span class="line1" data-i18n="reg.h1a">Better care starts</span>
+                <span data-i18n="reg.h1b">with you.</span>
+            </h1>
+
+            <p data-i18n="reg.p">Join a connected care experience designed to support older adults and bring families closer to the care that matters.</p>
+
+            <div class="welcome-note">
+                <span>♡</span>
+                <div>
+                    <strong data-i18n="reg.note.t">Your care. Your people. Your peace of mind.</strong>
+                    <small data-i18n="reg.note.d">Let's make everyday care easier together.</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="welcome-decoration decoration-a"></div>
+        <div class="welcome-decoration decoration-b"></div>
+
+        <p class="welcome-footer" data-i18n="foot.rights">© 2026 ElderCare. All rights reserved.</p>
+    </section>
+
+    <section class="auth-form-section">
+
+        <div class="page-tools">
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">☾</button>
+            <button type="button" class="icon-btn" data-lang-toggle aria-label="Change language">AR</button>
+        </div>
+
+        <div class="auth-form-wrapper register-form-wrapper">
+
+            <a href="index.html" class="back-home" data-i18n="auth.back">← Back to Home</a>
+
+            <div class="form-heading">
+                <span class="section-label" data-i18n="reg.create">CREATE YOUR ACCOUNT</span>
+                <h2 data-i18n="reg.title">Get Started!</h2>
+                <p data-i18n="reg.sub">Fill in your information to join ElderCare.</p>
+            </div>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="fullName" data-i18n="reg.fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" autocomplete="name" required minlength="3"
+                           data-i18n-placeholder="reg.fullNamePh" placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail" data-i18n="auth.email">Email Address</label>
+                    <input type="email" id="registerEmail" name="email" autocomplete="email" required
+                           data-i18n-placeholder="auth.emailPh" placeholder="Enter your email address">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone" data-i18n="reg.phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" autocomplete="tel" required
+                           data-i18n-placeholder="reg.phonePh" placeholder="Enter your phone number">
+                </div>
+
+                <div class="form-group">
+                    <label for="accountType" data-i18n="reg.as">I am registering as</label>
+                    <select id="accountType" name="accountType" required>
+                        <option value="" disabled selected data-i18n="reg.select">Select account type</option>
+                        <option value="senior" data-i18n="role.senior">Senior</option>
+                        <option value="family" data-i18n="role.family">Family Member</option>
+                        <option value="caregiver" data-i18n="role.caregiver">Caregiver</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword" data-i18n="auth.password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="registerPassword" name="password" autocomplete="new-password"
+                               minlength="8" required
+                               data-i18n-placeholder="reg.passPh" placeholder="Create a password">
+                        <button type="button" class="toggle-password" data-target="registerPassword"
+                                data-i18n="auth.show">Show</button>
+                    </div>
+                    <small class="input-hint" data-i18n="reg.hint">Use at least 8 characters.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword" data-i18n="reg.confirm">Confirm Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required
+                               data-i18n-placeholder="reg.confirmPh" placeholder="Confirm your password">
+                        <button type="button" class="toggle-password" data-target="confirmPassword"
+                                data-i18n="auth.show">Show</button>
+                    </div>
+                </div>
+
+                <label class="terms-option">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <span>
+                        <span data-i18n="reg.agree">I agree to the</span>
+                        <a href="#" class="terms-link" data-i18n="reg.terms">Terms of Service</a>
+                        <span data-i18n="reg.and">and</span>
+                        <a href="#" class="terms-link" data-i18n="reg.privacy">Privacy Policy</a>.
+                    </span>
+                </label>
+
+                <button type="submit" class="auth-submit">
+                    <span data-i18n="reg.submit">Create Account</span><span>→</span>
+                </button>
+
+                <p class="form-message" id="registerMessage"></p>
+            </form>
+
+            <div class="auth-divider"><span data-i18n="reg.already">Already part of ElderCare?</span></div>
+
+            <p class="signup-prompt">
+                <span data-i18n="reg.haveAccount">Already have an account?</span>
+                <a href="login.html" data-i18n="auth.signIn">Sign In</a>
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<script src="js/i18n.js"></script>
+<script src="js/access.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>

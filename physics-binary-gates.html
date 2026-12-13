@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ربط الفيزياء بالبرمجة — الباينري والبوابات المنطقية | ElderCare</title>
+  <style>
+    :root {
+      --bg: #0b161d;
+      --surface: #12232e;
+      --surface-2: #182e3c;
+      --border: #274456;
+      --text: #e6f1f5;
+      --muted: #9ab3bf;
+      --accent: #2ec4b6;
+      --accent-2: #64dfdf;
+      --high: #22c55e;
+      --low: #ef4444;
+      --warn: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at 15% 10%, #153140 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 0 18px 60px;
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 22, 29, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      margin: 0 -18px 26px;
+      padding: 12px 24px;
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 10px var(--accent-2);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-item {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover {
+      color: #ffffff;
+      border-color: var(--border);
+      background: var(--surface);
+    }
+
+    .nav-item.active {
+      color: #06181c;
+      background: linear-gradient(135deg, var(--accent), #1b9aaa);
+      font-weight: 800;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(46, 196, 182, 0.14), rgba(18, 35, 46, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(46, 196, 182, 0.16);
+      color: var(--accent-2);
+      border: 1px solid rgba(46, 196, 182, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 3.5vw, 36px);
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 860px;
+      font-size: 15px;
+    }
+
+    .physics-legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .legend-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot.high { background: var(--high); box-shadow: 0 0 10px var(--high); }
+    .dot.low  { background: var(--low); box-shadow: 0 0 10px var(--low); }
+    .dot.gate { background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); }
+
+    .section-title {
+      font-size: 20px;
+      margin: 24px 0 14px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .part-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .part-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .part-card.active {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 2px rgba(100, 223, 223, 0.22);
+    }
+
+    .part-tag {
+      font-size: 12px;
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .part-card h3 {
+      font-size: 18px;
+      color: #ffffff;
+      margin-top: 4px;
+    }
+
+    .part-snippet {
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: Consolas, monospace;
+      direction: ltr;
+      text-align: left;
+      font-size: 13px;
+      color: #cbd5e1;
+      word-break: break-all;
+    }
+
+    .binary-preview {
+      background: #081218;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: Consolas, monospace;
+      direction: ltr;
+      text-align: left;
+      font-size: 12.5px;
+      color: var(--accent-2);
+      max-height: 76px;
+      overflow-y: auto;
+    }
+
+    .open-gates-btn {
+      width: 100%;
+      border: none;
+      border-radius: 11px;
+      padding: 11px 14px;
+      background: linear-gradient(135deg, var(--accent), #1b9aaa);
+      color: #06181c;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .open-gates-btn:hover {
+      opacity: 0.92;
+    }
+
+    .inspector {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .inspector-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .inspector-head h2 {
+      font-size: 22px;
+      color: #ffffff;
+    }
+
+    .inspector-head p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .custom-box {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .custom-box input {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      direction: ltr;
+      min-width: 190px;
+    }
+
+    .custom-box button {
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--accent-2);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ascii-bytes {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .byte-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .byte-char {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .byte-dec {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .byte-bin {
+      margin-top: 6px;
+      font-family: Consolas, monospace;
+      direction: ltr;
+      font-size: 13px;
+      color: var(--accent-2);
+      letter-spacing: 1px;
+    }
+
+    .gates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .gate-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .gate-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .gate-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+
+    .gate-out {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 13px;
+      font-family: Consolas, monospace;
+    }
+
+    .out-1 {
+      background: rgba(34, 197, 94, 0.18);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .out-0 {
+      background: rgba(239, 68, 68, 0.18);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .gate-formula {
+      font-family: Consolas, monospace;
+      direction: ltr;
+      text-align: left;
+      background: #09141b;
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 13px;
+      color: #f1f5f9;
+      margin-bottom: 10px;
+    }
+
+    .gate-physics {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .physics-note {
+      margin-top: 20px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: #fde68a;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" aria-label="التنقل الرئيسي">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-dot"></span>
+        <span>ElderCare</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html" class="nav-item">الرئيسية</a>
+        <a href="dashboard.html" class="nav-item">لوحة التحكم</a>
+        <a href="physics-binary-gates.html" class="nav-item active">الباينري والبوابات</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero">
+      <span class="badge">الفيزياء والبرمجة • ElderCare</span>
+      <h1>تمثيل أجزاء الصفحة الأولى بالـ Binary والبوابات المنطقية (Logic Gates)</h1>
+      <p>
+        في البرمجة نكتب نصوصاً وأزراراً مثل شعار <strong>ElderCare</strong> أو زر الطوارئ <strong>SOS</strong>،
+        وفي الفيزياء الرقمية تتحول هذه الحروف إلى شفرة ثنائية (<strong>0</strong> و <strong>1</strong>) تمثل مستويات جهد كهربائي
+        تمر عبر بوابات منطقية (<strong>NOT, AND, OR, XOR</strong>) داخل المعالج.
+      </p>
+
+      <div class="physics-legend">
+        <div class="legend-item">
+          <span class="dot high"></span>
+          <span><strong>البت (1):</strong> جهد كهربائي مرتفع (HIGH / ~ +5V)</span>
+        </div>
+        <div class="legend-item">
+          <span class="dot low"></span>
+          <span><strong>البت (0):</strong> جهد كهربائي منخفض (LOW / 0V)</span>
+        </div>
+        <div class="legend-item">
+          <span class="dot gate"></span>
+          <span><strong>Logic Gates:</strong> دوائر ترانزستور تنفذ العمليات المنطقية</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="section-title">
+      <h2>1. اختاري جزءاً من الصفحة الأولى لعرض الباينري والبوابات المنطقية الخاصة به</h2>
+    </div>
+
+    <section class="cards-grid" id="cardsGrid"></section>
+
+    <section class="inspector" id="inspectorSection">
+      <div class="inspector-head">
+        <div>
+          <h2 id="inspectorTitle">تفاصيل البوابات المنطقية: شعار الصفحة (SOS)</h2>
+          <p id="inspectorSubtitle">تحويل النص إلى ASCII (8-bit لكل حرف) وتطبيق البوابات المنطقية على بتّاته</p>
+        </div>
+
+        <div class="custom-box">
+          <input type="text" id="customTextInput" maxlength="10" placeholder="اكتبي أي كلمة أو رمز (مثلاً: Care)" />
+          <button type="button" id="applyCustomBtn">تحويل هذا الجزء</button>
+        </div>
+      </div>
+
+      <div class="ascii-bytes" id="asciiBytesContainer"></div>
+      <div class="gates-grid" id="gatesContainer"></div>
+
+      <div class="physics-note" id="physicsExplanation"></div>
+    </section>
+  </div>
+
+  <script>
+    const pageParts = [
+      {
+        id: "sos-btn",
+        tag: "الجزء 1 • زر الطوارئ السريع",
+        title: "زر الطوارئ SOS",
+        snippet: '<button class="sos-btn">SOS</button>',
+        text: "SOS",
+        physicsNote: "في زر الطوارئ (SOS)، كل حرف يُشفّر في 8 بتّات. بوابة AND تتحقق من تطابق إشارتين (1 و 1) لإخراج إشارة عالية HIGH، بينما بوابة XOR تكشف الاختلاف بين بتّين متجاورين."
+      },
+      {
+        id: "brand-logo",
+        tag: "الجزء 2 • الهوية البصرية",
+        title: "شعار المنصة ElderCare",
+        snippet: '<a class="logo">ElderCare</a>',
+        text: "Care",
+        physicsNote: "كلمة Care مكونة من 4 حروف ASCII؛ كل حرف يمر كسلسلة نبضات كهربائية (0V و +5V) عبر خطوط البيانات، وتُعالج بتّاتها عبر بوابات OR و NOT."
+      },
+      {
+        id: "hero-cta",
+        tag: "الجزء 3 • زر البدء الرئيسي",
+        title: "زر البدء Start",
+        snippet: '<a href="login.html" class="btn">Start</a>',
+        text: "Start",
+        physicsNote: "عند الضغط على زر Start، تنتقل الإشارات الثنائية للحروف عبر مسارات منطقية حيث تعمل بوابة NOT على عكس قيمة البت (0 ↔ 1)."
+      },
+      {
+        id: "med-alert",
+        tag: "الجزء 4 • تنبيه الدواء",
+        title: "رمز التنبيه MED",
+        snippet: '<span class="med-badge">MED</span>',
+        text: "MED",
+        physicsNote: "تُحوّل الحروف M-E-D إلى أرقام ثنائية؛ بوابة OR تعطي 1 بمجرد وجود إشارة HIGH واحدة على الأقل، وبوابة AND تتطلب اجتماع شرطين معاً."
+      }
+    ];
+
+    const cardsGrid = document.getElementById("cardsGrid");
+    const asciiBytesContainer = document.getElementById("asciiBytesContainer");
+    const gatesContainer = document.getElementById("gatesContainer");
+    const inspectorTitle = document.getElementById("inspectorTitle");
+    const inspectorSubtitle = document.getElementById("inspectorSubtitle");
+    const physicsExplanation = document.getElementById("physicsExplanation");
+    const customTextInput = document.getElementById("customTextInput");
+    const applyCustomBtn = document.getElementById("applyCustomBtn");
+
+    function textToBinaryStream(str) {
+      const clean = (str && str.trim()) ? str.trim() : "SOS";
+      return Array.from(clean).map(ch => {
+        const code = ch.charCodeAt(0);
+        const bin = code.toString(2).padStart(8, "0");
+        return { char: ch, code, bin };
+      });
+    }
+
+    function computeGatesFromBits(bitsString) {
+      const bits = bitsString.split("").map(Number);
+      const a = bits[0] ?? 1;
+      const b = bits[1] ?? 0;
+      const c = bits[2] ?? 1;
+      const d = bits[3] ?? 1;
+
+      const notOut = a === 1 ? 0 : 1;
+      const andOut = (a & b) ? 1 : 0;
+      const orOut  = (c | d) ? 1 : 0;
+      const xorOut = (b ^ c) ? 1 : 0;
+
+      return [
+        {
+          name: "NOT Gate (العاكس)",
+          formula: `NOT(${a}) = ${notOut}`,
+          output: notOut,
+          physics: `يأخذ البت الأول (${a} = ${a ? "+5V" : "0V"}) ويعكسه فيزيائياً إلى (${notOut} = ${notOut ? "+5V" : "0V"}).`
+        },
+        {
+          name: "AND Gate (بوابة الوصل)",
+          formula: `${a} AND ${b} = ${andOut}`,
+          output: andOut,
+          physics: `يُخرج 1 (+5V) فقط عندما يكون كلا المدخلين ${a} و ${b} يساويان 1 في نفس اللحظة.`
+        },
+        {
+          name: "OR Gate (بوابة الفصل)",
+          formula: `${c} OR ${d} = ${orOut}`,
+          output: orOut,
+          physics: `يُخرج 1 (+5V) إذا كان أحد المدخلين (${c} أو ${d}) على الأقل يساوي 1.`
+        },
+        {
+          name: "XOR Gate (الجمع الحصري)",
+          formula: `${b} XOR ${c} = ${xorOut}`,
+          output: xorOut,
+          physics: `يُخرج 1 عندما يختلف المدخلان (${b} و ${c})، و0 عندما يتشابهان؛ يُستخدم في مقارنة الإشارات.`
+        }
+      ];
+    }
+
+    function renderInspector(title, subtitle, text, noteText) {
+      const bytes = textToBinaryStream(text);
+      const fullBits = bytes.map(item => item.bin).join("");
+
+      inspectorTitle.textContent = `تفاصيل البوابات المنطقية: ${title}`;
+      inspectorSubtitle.textContent = subtitle;
+
+      asciiBytesContainer.innerHTML = bytes.map(item => `
+        <div class="byte-box">
+          <div class="byte-char">${item.char}</div>
+          <div class="byte-dec">ASCII: ${item.code}</div>
+          <div class="byte-bin">${item.bin}</div>
+        </div>
+      `).join("");
+
+      const gates = computeGatesFromBits(fullBits);
+      gatesContainer.innerHTML = gates.map(g => `
+        <article class="gate-card">
+          <div class="gate-top">
+            <span class="gate-name">${g.name}</span>
+            <span class="gate-out ${g.output ? "out-1" : "out-0"}">OUT: ${g.output}</span>
+          </div>
+          <div class="gate-formula">${g.formula}</div>
+          <p class="gate-physics">${g.physics}</p>
+        </article>
+      `).join("");
+
+      physicsExplanation.textContent = noteText;
+    }
+
+    function renderCards(activeId = pageParts[0].id) {
+      cardsGrid.innerHTML = pageParts.map(part => {
+        const bytes = textToBinaryStream(part.text);
+        const binaryJoined = bytes.map(b => b.bin).join(" ");
+        const isActive = part.id === activeId ? "active" : "";
+
+        return `
+          <article class="part-card ${isActive}" data-id="${part.id}">
+            <div>
+              <span class="part-tag">${part.tag}</span>
+              <h3>${part.title}</h3>
+            </div>
+            <div class="part-snippet">${part.snippet.replace(/</g, "<").replace(/>/g, ">")}</div>
+            <div class="binary-preview" title="Binary (8-bit ASCII)">${binaryJoined}</div>
+            <button type="button" class="open-gates-btn" data-select-id="${part.id}">
+              عرض البوابات المنطقية لهذا الجزء ←
+            </button>
+          </article>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-select-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const chosen = pageParts.find(p => p.id === btn.dataset.selectId);
+          if (!chosen) return;
+          renderCards(chosen.id);
+          renderInspector(
+            chosen.title,
+            `النص: "${chosen.text}" • الكود الثنائي الكامل: ${textToBinaryStream(chosen.text).map(x => x.bin).join(" ")}`,
+            chosen.text,
+            chosen.physicsNote
+          );
+          document.getElementById("inspectorSection").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+    }
+
+    applyCustomBtn.addEventListener("click", () => {
+      const val = customTextInput.value.trim();
+      if (!val) return;
+      renderCards("");
+      renderInspector(
+        `جزء مخصص ("${val}")`,
+        `تم تحويل النص "${val}" إلى شفرة ثنائية (ASCII 8-bit) وحساب البوابات المنطقية`,
+        val,
+        "أي مدخل نصي أو برمجي يُحوَّل إلى سلسلة بتّات (0 و 1) تُنفّذ عليها بوابات المنطق الرقمي داخل الدوائر الإلكترونية."
+      );
+    });
+
+    renderCards(pageParts[0].id);
+    renderInspector(
+      pageParts[0].title,
+      `النص: "${pageParts[0].text}" • الكود الثنائي الكامل: ${textToBinaryStream(pageParts[0].text).map(x => x.bin).join(" ")}`,
+      pageParts[0].text,
+      pageParts[0].physicsNote
+    );
+  </script>
+</body>
+</html>

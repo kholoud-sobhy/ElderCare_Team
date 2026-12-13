@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Complaint | ElderCare</title>
+
+    <script src="./js/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/appointments.css">
+    <link rel="stylesheet" href="./css/senior.css">
+    <link rel="stylesheet" href="./css/theme.css">
+</head>
+
+<body data-roles="senior,family,caregiver" data-senior-page>
+
+<div class="app-shell">
+
+    <header class="topbar">
+        <a href="dashboard.html" class="brand" id="homeLink">
+            <span class="brand-icon">✳</span>
+            <span>ElderCare</span>
+        </a>
+
+        <div class="topbar-right">
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">☾</button>
+            <button type="button" class="icon-btn" data-lang-toggle aria-label="Change language">AR</button>
+            <a href="dashboard.html" class="back-link" id="backLink" data-i18n="app.back">← Dashboard</a>
+            <div class="user-avatar" id="userAvatar">U</div>
+            <div class="user-info">
+                <strong id="topUserName">User</strong>
+                <span id="topUserType">Account</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <section class="page-heading">
+            <div>
+                <span class="eyebrow" data-i18n="complaint.eyebrow">VOICE COMPLAINT</span>
+                <h1><span class="speak-me" data-i18n="complaint.title">Voice Complaint</span><span class="heading-dot">.</span></h1>
+                <p data-i18n="complaint.subtitle">Tell us your problem with your voice. No writing needed.</p>
+            </div>
+            <div class="sos-help">
+                <button type="button" class="speak-btn big" data-speak="complaint.speakIntro" data-i18n-aria="a11y.listen" aria-label="Listen">🔊</button>
+                <button type="button" class="guide-btn speak-btn big" data-guide="complaint" data-i18n-aria="guide.how" aria-label="Show me how">❓</button>
+            </div>
+        </section>
+
+        <!-- 1) الموضوع -->
+        <section class="cp-block">
+            <div class="cp-head">
+                <h2 data-i18n="complaint.step1">What is it about?</h2>
+            </div>
+
+            <div class="cp-cats" role="group" data-i18n-aria="complaint.step1" aria-label="Topic">
+                <button type="button" class="cp-cat" data-cat="health" aria-pressed="false"><span class="e" aria-hidden="true">🩺</span><span data-i18n="complaint.c.health">Health</span></button>
+                <button type="button" class="cp-cat" data-cat="service" aria-pressed="false"><span class="e" aria-hidden="true">🛎️</span><span data-i18n="complaint.c.service">Service</span></button>
+                <button type="button" class="cp-cat" data-cat="app" aria-pressed="false"><span class="e" aria-hidden="true">📱</span><span data-i18n="complaint.c.app">The website</span></button>
+                <button type="button" class="cp-cat" data-cat="other" aria-pressed="true"><span class="e" aria-hidden="true">💬</span><span data-i18n="complaint.c.other">Something else</span></button>
+            </div>
+        </section>
+
+        <!-- 2) التسجيل -->
+        <section class="cp-block" id="cpRecordBlock">
+            <div class="cp-recorder" id="cpRecorder">
+                <div class="cp-wave" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+
+                <button type="button" class="cp-mic" id="cpMic" data-i18n-aria="complaint.micLabel" aria-label="Record"><span id="cpMicIcon" aria-hidden="true">🎤</span></button>
+                <div class="cp-timer" id="cpTimer" aria-hidden="true">0:00</div>
+                <p class="cp-state" id="cpState" aria-live="polite" data-i18n="complaint.state.idle">Press the red button, then speak.</p>
+                <p class="cp-state" data-i18n="complaint.maxHint">Up to one minute.</p>
+            </div>
+        </section>
+
+        <!-- 3) المراجعة والإرسال -->
+        <section class="cp-block cp-review" id="cpReview" hidden>
+            <div class="cp-head">
+                <h2 data-i18n="complaint.review">Listen to your message</h2>
+            </div>
+            <audio id="cpAudio" controls></audio>
+            <div class="cp-actions">
+                <button type="button" id="cpRedo">🔁 <span data-i18n="complaint.redo">Record again</span></button>
+                <button type="button" class="cp-send" id="cpSend">📨 <span data-i18n="complaint.send">Send</span></button>
+            </div>
+            <p class="cp-state error" id="cpError" aria-live="assertive"></p>
+        </section>
+
+        <!-- 4) تم -->
+        <section class="cp-block cp-done" id="cpDone" hidden>
+            <div class="cp-done-icon" aria-hidden="true">✅</div>
+            <p data-i18n="complaint.sent">Your complaint was sent. Thank you.</p>
+            <button type="button" id="cpAgain" data-i18n="complaint.another">Send another</button>
+        </section>
+
+        <!-- شكاواي -->
+        <section class="appointments-section">
+            <div class="section-header">
+                <div>
+                    <span class="eyebrow" data-i18n="complaint.eyebrow">VOICE COMPLAINT</span>
+                    <h2 data-i18n="complaint.mine">My complaints</h2>
+                </div>
+            </div>
+            <div class="appointments-list" id="cpList"></div>
+        </section>
+
+    </main>
+</div>
+
+<script src="./js/i18n.js"></script>
+<script src="./js/access.js"></script>
+<script src="./js/storage.js"></script>
+<script src="./js/connections.js"></script>
+<script src="./js/notifications-service.js"></script>
+<script src="./js/sos-core.js"></script>
+<script src="./js/guide.js"></script>
+<script src="./js/complaints-service.js"></script>
+<script src="./js/auth-guard.js"></script>
+<script src="./js/complaint.js"></script>
+</body>
+</html>

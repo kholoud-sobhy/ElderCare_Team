@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | ElderCare</title>
+
+    <script src="./js/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/appointments.css">
+    <link rel="stylesheet" href="./css/theme.css">
+</head>
+
+<body data-roles="admin">
+
+<div class="app-shell">
+
+    <header class="topbar">
+        <a href="admin.html" class="brand">
+            <span class="brand-icon">✳</span>
+            <span>ElderCare</span>
+        </a>
+
+        <div class="topbar-right">
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">☾</button>
+            <button type="button" class="icon-btn" data-lang-toggle aria-label="Change language">AR</button>
+            <button type="button" class="back-link" id="logoutBtn" style="background:none;border:0;cursor:pointer" data-i18n="dash.nav.logout">Log Out</button>
+            <div class="user-avatar" id="userAvatar">A</div>
+            <div class="user-info">
+                <strong id="topUserName">Admin</strong>
+                <span data-i18n="role.admin">Administrator</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <section class="page-heading">
+            <div>
+                <span class="eyebrow" data-i18n="admin.eyebrow">ADMINISTRATION</span>
+                <h1><span data-i18n="admin.title">Service Requests</span><span class="heading-dot">.</span></h1>
+                <p data-i18n="admin.subtitle">Review incoming requests and update their status.</p>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-icon orange">◷</div>
+                <span data-i18n="req.status.pending">Pending</span>
+                <strong id="pendingCount">0</strong>
+                <small data-i18n="req.pendingSub">Waiting for confirmation</small>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon purple">✓</div>
+                <span data-i18n="req.status.confirmed">Confirmed</span>
+                <strong id="confirmedCount">0</strong>
+                <small data-i18n="req.confirmedSub">Scheduled services</small>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon green">✚</div>
+                <span data-i18n="req.status.completed">Completed</span>
+                <strong id="completedCount">0</strong>
+                <small data-i18n="req.completedSub">Finished services</small>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon blue">▦</div>
+                <span data-i18n="app.totalLbl">Total</span>
+                <strong id="totalCount">0</strong>
+                <small data-i18n="req.totalSub">All requests</small>
+            </article>
+        </section>
+
+        <section class="appointments-section">
+
+            <div class="section-header">
+                <div>
+                    <span class="eyebrow" data-i18n="req.listLabel">YOUR REQUESTS</span>
+                    <h2 data-i18n="req.listTitle">All Requests</h2>
+                </div>
+                <span class="appointment-total" id="requestTotal">0</span>
+            </div>
+
+            <div class="toolbar">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="searchInput" data-i18n-placeholder="admin.searchPh" placeholder="Search by service, person or address...">
+                </div>
+
+                <select id="statusFilter">
+                    <option value="all" data-i18n="app.allStatuses">All Statuses</option>
+                    <option value="pending" data-i18n="req.status.pending">Pending</option>
+                    <option value="confirmed" data-i18n="req.status.confirmed">Confirmed</option>
+                    <option value="completed" data-i18n="req.status.completed">Completed</option>
+                    <option value="cancelled" data-i18n="req.status.cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div class="appointments-list" id="requestsList"></div>
+
+            <div class="empty-state" id="emptyState" hidden>
+                <div class="empty-icon">▦</div>
+                <h3 data-i18n="req.emptyTitle">No requests yet</h3>
+                <p data-i18n="admin.emptyText">New requests will appear here.</p>
+            </div>
+
+        </section>
+<section class="appointments-section" style="margin-top: 28px">
+    <div class="section-header">
+        <div>
+            <span class="eyebrow" data-i18n="complaint.admin.label">VOICE COMPLAINTS</span>
+            <h2 data-i18n="complaint.admin.title">Complaints</h2>
+        </div>
+        <span class="appointment-total" id="complaintTotal">0</span>
+    </div>
+
+    <div class="appointments-list" id="complaintList"></div>
+
+    <div class="empty-state" id="complaintEmpty" hidden>
+        <div class="empty-icon">🎤</div>
+        <h3 data-i18n="complaint.empty">No complaints yet.</h3>
+    </div>
+</section>
+    </main>
+</div>
+
+<script src="./js/i18n.js"></script>
+<script src="./js/storage.js"></script>
+<script src="./js/connections.js"></script>
+<script src="./js/notifications-service.js"></script>
+<script src="./js/requests-service.js"></script>
+<script src="./js/complaints-service.js"></script>
+<script src="./js/auth-guard.js"></script>
+<script src="./js/admin.js"></script>
+<script src ="./js/admin-complaints.js"></script>
+</body>
+</html>

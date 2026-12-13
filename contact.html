@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | ElderCare</title>
+
+    <script src="js/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/services.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body>
+
+<header class="header">
+    <nav class="navbar container">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">+</span>
+            <span>Elder<span>Care</span></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="index.html#home" data-i18n="nav.home">Home</a>
+            <a href="about.html" data-i18n="nav.about">About Us</a>
+            <a href="services.html" data-i18n="nav.services">Services</a>
+            <a href="index.html#how-it-works" data-i18n="nav.how">How It Works</a>
+            <a href="index.html#why-us" data-i18n="nav.why">Why ElderCare</a>
+            <a href="contact.html" class="active" data-i18n="nav.contact">Contact</a>
+        </div>
+
+        <div class="nav-tools">
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">☾</button>
+            <button type="button" class="icon-btn" data-lang-toggle aria-label="Change language">AR</button>
+            <a href="login.html" class="nav-button" data-i18n="nav.getStarted">Get Started</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+    <section class="page-hero">
+        <div class="container">
+            <span class="section-label" data-i18n="contact.label">CONTACT & SUPPORT</span>
+            <h1 data-i18n="contact.title">We're here to help.</h1>
+            <p data-i18n="contact.subtitle">Send us a message and our care team will get back to you.</p>
+        </div>
+    </section>
+
+    <section class="section-padding contact-section">
+        <div class="container contact-grid">
+
+            <div class="contact-card">
+                <h2 data-i18n="contact.formTitle">Send us a message</h2>
+
+                <form id="contactForm" class="svc-form">
+
+                    <div class="svc-field">
+                        <label for="cName" data-i18n="reg.fullName">Full Name</label>
+                        <input type="text" id="cName" required maxlength="100"
+                               data-i18n-placeholder="reg.fullNamePh" placeholder="Enter your full name">
+                    </div>
+
+                    <div class="svc-field">
+                        <label for="cEmail" data-i18n="auth.email">Email Address</label>
+                        <input type="email" id="cEmail" required
+                               data-i18n-placeholder="auth.emailPh" placeholder="Enter your email address">
+                    </div>
+
+                    <div class="svc-field full">
+                        <label for="cSubject" data-i18n="contact.subject">Subject</label>
+                        <select id="cSubject">
+                            <option value="question" data-i18n="contact.s.question">General question</option>
+                            <option value="support" data-i18n="contact.s.support">Technical support</option>
+                            <option value="service" data-i18n="contact.s.service">About a service request</option>
+                            <option value="feedback" data-i18n="contact.s.feedback">Feedback</option>
+                        </select>
+                    </div>
+
+                    <div class="svc-field full">
+                        <label for="cMessage" data-i18n="contact.message">Message</label>
+                        <textarea id="cMessage" rows="5" required maxlength="1000"
+                                  data-i18n-placeholder="contact.messagePh" placeholder="How can we help you?"></textarea>
+                    </div>
+
+                    <p class="svc-message full" id="contactStatus" aria-live="polite"></p>
+
+                    <div class="svc-actions full">
+                        <button type="submit" class="btn btn-primary">
+                            <span data-i18n="contact.send">Send Message</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <aside class="contact-side">
+
+                <div class="contact-card emergency-card">
+                  <div class="call-grid">
+    <a class="call-btn" href="tel:123" data-i18n-aria="sos.call.amb" aria-label="Call ambulance">
+        <span class="call-phone" aria-hidden="true">📞</span>
+        <span class="call-emoji" aria-hidden="true">🚑</span>
+        <span data-i18n="contact.emerg.amb">Ambulance</span>
+    </a>
+    <a class="call-btn police" href="tel:122" data-i18n-aria="sos.call.police" aria-label="Call police">
+        <span class="call-phone" aria-hidden="true">📞</span>
+        <span class="call-emoji" aria-hidden="true">🚓</span>
+        <span data-i18n="contact.emerg.police">Police</span>
+    </a>
+    <a class="call-btn fire" href="tel:180" data-i18n-aria="sos.call.fire" aria-label="Call fire department">
+        <span class="call-phone" aria-hidden="true">📞</span>
+        <span class="call-emoji" aria-hidden="true">🚒</span>
+        <span data-i18n="contact.emerg.fire">Fire department</span>
+    </a>
+</div>
+
+                <div class="contact-card">
+                    <h3 data-i18n="contact.hours.t">Support hours</h3>
+                    <p data-i18n="contact.hours.d">Our team usually replies within one working day.</p>
+                </div>
+
+            </aside>
+
+        </div>
+    </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/access.js"></script>
+<script src="js/contact.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

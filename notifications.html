@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | ElderCare</title>
+
+    <script src="./js/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/appointments.css">
+    <link rel="stylesheet" href="./css/sos.css">
+    <link rel="stylesheet" href="./css/theme.css">
+</head>
+
+<body data-roles="senior,family,caregiver">
+
+<div class="app-shell">
+
+    <header class="topbar">
+        <a href="dashboard.html" class="brand">
+            <span class="brand-icon">✳</span>
+            <span>ElderCare</span>
+        </a>
+
+        <div class="topbar-right">
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">☾</button>
+            <button type="button" class="icon-btn" data-lang-toggle aria-label="Change language">AR</button>
+            <a href="dashboard.html" class="back-link" data-i18n="app.back">← Dashboard</a>
+            <div class="user-avatar" id="userAvatar">U</div>
+            <div class="user-info">
+                <strong id="topUserName">User</strong>
+                <span id="topUserType">Account</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <section class="page-heading">
+            <div>
+                <span class="eyebrow" data-i18n="notif.eyebrow">NOTIFICATION CENTER</span>
+                <h1><span data-i18n="notif.title">Notifications</span><span class="heading-dot">.</span></h1>
+                <p data-i18n="notif.subtitle">Alerts about SOS, medications and service requests.</p>
+            </div>
+
+            <button type="button" class="primary-btn" id="markAllBtn" data-i18n="notif.markAll">Mark all as read</button>
+        </section>
+
+        <section class="appointments-section">
+
+            <div class="section-header">
+                <div>
+                    <span class="eyebrow" data-i18n="notif.listLabel">LATEST</span>
+                    <h2 data-i18n="notif.listTitle">All Notifications</h2>
+                </div>
+                <span class="appointment-total" id="notifTotal">0</span>
+            </div>
+
+            <div class="toolbar">
+                <select id="notifFilter">
+                    <option value="all" data-i18n="notif.f.all">All</option>
+                    <option value="unread" data-i18n="notif.f.unread">Unread</option>
+                    <option value="sos" data-i18n="notif.f.sos">SOS only</option>
+                </select>
+            </div>
+
+            <div class="appointments-list" id="notifList"></div>
+
+            <div class="empty-state" id="emptyState" hidden>
+                <div class="empty-icon">♧</div>
+                <h3 data-i18n="notif.emptyTitle">No notifications</h3>
+                <p data-i18n="notif.emptyText">You're all caught up.</p>
+            </div>
+
+        </section>
+
+        <footer class="page-footer">
+            <span>✳ ElderCare</span>
+            <span data-i18n="app.footer">Making care easier, every day.</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/access.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/connections.js"></script>
+<script src="js/notifications-service.js"></script>
+<script src="js/sos-core.js"></script>
+<script src="js/guide.js"></script></body>
+</html>

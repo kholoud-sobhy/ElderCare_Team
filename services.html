@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | ElderCare</title>
+
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/services.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="header">
+    <nav class="navbar container">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">+</span>
+            <span>Elder<span>Care</span></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="index.html#home" data-i18n="nav.home">Home</a>
+            <a href="about.html" data-i18n="nav.about">About Us</a>
+            <a href="services.html" class="active" data-i18n="nav.services">Services</a>
+            <a href="index.html#how-it-works" data-i18n="nav.how">How It Works</a>
+            <a href="index.html#why-us" data-i18n="nav.why">Why ElderCare</a>
+            <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+        </div>
+
+        <div class="nav-tools">
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">☾</button>
+            <button type="button" class="icon-btn" data-lang-toggle aria-label="Change language">AR</button>
+            <a href="login.html" class="nav-button" data-i18n="nav.getStarted">Get Started</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+    <section class="page-hero">
+        <div class="container">
+            <span class="section-label" data-i18n="svc.label">OUR SERVICES</span>
+            <h1 data-i18n="svc.title">Care services, one request away.</h1>
+            <p data-i18n="svc.subtitle">Choose a service, tell us when and where, and we'll take it from there.</p>
+            <a href="requests.html" class="btn btn-secondary">
+                <span data-i18n="svc.myRequests">My Requests</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="services section-padding">
+        <div class="container">
+            <div class="services-grid services-grid-3">
+
+                <article class="service-card">
+                    <div class="service-icon healthcare-icon">✚</div>
+                    <h3 data-i18n="svc.homeNursing">Home Nursing</h3>
+                    <p data-i18n="svc.homeNursing.d">Qualified nurses for daily care, injections and wound dressing at home.</p>
+                    <button type="button" class="service-link request-btn" data-service="home-nursing">
+                        <span data-i18n="svc.request">Request Service</span> <span>→</span>
+                    </button>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon medication-icon">♧</div>
+                    <h3 data-i18n="svc.medDelivery">Medication Delivery</h3>
+                    <p data-i18n="svc.medDelivery.d">Prescribed medicines delivered to the door, on schedule.</p>
+                    <button type="button" class="service-link request-btn" data-service="med-delivery">
+                        <span data-i18n="svc.request">Request Service</span> <span>→</span>
+                    </button>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon family-icon">♡</div>
+                    <h3 data-i18n="svc.doctorVisit">Doctor Home Visit</h3>
+                    <p data-i18n="svc.doctorVisit.d">A doctor visits for check-ups and follow-ups without leaving home.</p>
+                    <button type="button" class="service-link request-btn" data-service="doctor-visit">
+                        <span data-i18n="svc.request">Request Service</span> <span>→</span>
+                    </button>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon emergency-icon">!</div>
+                    <h3 data-i18n="svc.physio">Physiotherapy</h3>
+                    <p data-i18n="svc.physio.d">Guided exercises and mobility sessions with a licensed therapist.</p>
+                    <button type="button" class="service-link request-btn" data-service="physio">
+                        <span data-i18n="svc.request">Request Service</span> <span>→</span>
+                    </button>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon healthcare-icon">◎</div>
+                    <h3 data-i18n="svc.lab">Lab Tests at Home</h3>
+                    <p data-i18n="svc.lab.d">Blood and routine tests collected at home, results shared with family.</p>
+                    <button type="button" class="service-link request-btn" data-service="lab-tests">
+                        <span data-i18n="svc.request">Request Service</span> <span>→</span>
+                    </button>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon family-icon">☷</div>
+                    <h3 data-i18n="svc.companion">Companion Care</h3>
+                    <p data-i18n="svc.companion.d">Friendly company and daily assistance for peace of mind.</p>
+                    <button type="button" class="service-link request-btn" data-service="companion">
+                        <span data-i18n="svc.request">Request Service</span> <span>→</span>
+                    </button>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Booking Modal -->
+<div class="svc-modal" id="requestModal">
+    <div class="svc-modal-card">
+
+        <div class="svc-modal-head">
+            <div>
+                <span class="section-label" data-i18n="svc.booking">BOOK A SERVICE</span>
+                <h2 data-i18n="svc.requestTitle">Request a Service</h2>
+            </div>
+            <button type="button" class="svc-close" id="closeRequestModal" aria-label="Close">×</button>
+        </div>
+
+        <form id="requestForm" class="svc-form">
+
+            <div class="svc-field full">
+                <label for="reqService" data-i18n="svc.service">Service</label>
+                <select id="reqService">
+                    <option value="home-nursing" data-i18n="svc.homeNursing">Home Nursing</option>
+                    <option value="med-delivery" data-i18n="svc.medDelivery">Medication Delivery</option>
+                    <option value="doctor-visit" data-i18n="svc.doctorVisit">Doctor Home Visit</option>
+                    <option value="physio" data-i18n="svc.physio">Physiotherapy</option>
+                    <option value="lab-tests" data-i18n="svc.lab">Lab Tests at Home</option>
+                    <option value="companion" data-i18n="svc.companion">Companion Care</option>
+                </select>
+            </div>
+
+            <div class="svc-field full" id="reqForWrapper" hidden>
+                <label for="reqFor" data-i18n="svc.for">Request for</label>
+                <select id="reqFor"></select>
+            </div>
+
+            <div class="svc-field">
+                <label for="reqDate" data-i18n="f.date">Date *</label>
+                <input type="date" id="reqDate" required>
+            </div>
+
+            <div class="svc-field">
+                <label for="reqTime" data-i18n="f.time">Time *</label>
+                <input type="time" id="reqTime" required>
+            </div>
+
+            <div class="svc-field full">
+                <label for="reqAddress" data-i18n="svc.address">Address *</label>
+                <input type="text" id="reqAddress" maxlength="200" required
+                       data-i18n-placeholder="svc.addressPh" placeholder="Where should we come?">
+            </div>
+
+            <div class="svc-field full">
+                <label for="reqNotes" data-i18n="f.notes">Additional Notes</label>
+                <textarea id="reqNotes" rows="3" maxlength="500"
+                          data-i18n-placeholder="f.notesPh" placeholder="Add any useful information..."></textarea>
+            </div>
+
+            <p class="svc-message full" id="requestMessage"></p>
+
+            <div class="svc-actions full">
+                <button type="button" class="btn btn-secondary" id="cancelRequestBtn">
+                    <span data-i18n="common.cancel">Cancel</span>
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    <span data-i18n="svc.submit">Send Request</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/access.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/connections.js"></script>
+<script src="js/notifications-service.js"></script>
+<script src="js/sos-core.js"></script>
+<script src="js/guide.js"></script>
+<script src="./js/theme.js"></script>
+<!-- جديد -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const isAr = () => (window.ElderCareI18n ? window.ElderCareI18n.lang : "en") === "ar";
+    const t = (key, fallback) => {
+        if (!window.ElderCareI18n) return fallback;
+        const val = window.ElderCareI18n.t(key);
+        return val === key ? fallback : val;
+    };
+
+    const modal = document.getElementById("requestModal");
+    const form = document.getElementById("requestForm");
+    const closeBtn = document.getElementById("closeRequestModal");
+    const cancelBtn = document.getElementById("cancelRequestBtn");
+    const reqService = document.getElementById("reqService");
+    const reqForWrapper = document.getElementById("reqForWrapper");
+    const reqFor = document.getElementById("reqFor");
+    const msgEl = document.getElementById("requestMessage");
+    const toastEl = document.getElementById("toast");
+
+    function getUser() {
+        try {
+            return JSON.parse(localStorage.getItem("currentUser") || "null");
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function showToast(text) {
+        if (!toastEl) return alert(text);
+        toastEl.textContent = text;
+        toastEl.classList.add("show");
+        setTimeout(() => toastEl.classList.remove("show"), 3500);
+    }
+
+    function populateRequestFor(user) {
+        if (!reqForWrapper || !reqFor) return;
+        const type = String(user.accountType || "").toLowerCase();
+        reqFor.replaceChildren();
+
+        if (type === "family" || type === "caregiver") {
+            const conn = window.ElderCareConnections;
+            const store = window.ElderCareStorage;
+            const users = store ? store.read("elderCareUsers", []) : [];
+            const email = String(user.email || "").toLowerCase().trim();
+            const seniorEmails = conn && conn.getConnectedSeniorEmails
+                ? conn.getConnectedSeniorEmails(email)
+                : [];
+
+            const seniors = seniorEmails
+                .map(sEmail => users.find(u => String(u.email || "").toLowerCase().trim() === sEmail))
+                .filter(Boolean);
+
+            if (seniors.length > 0) {
+                seniors.forEach(s => {
+                    const opt = document.createElement("option");
+                    opt.value = s.email;
+                    opt.textContent = s.fullName || s.email;
+                    reqFor.appendChild(opt);
+                });
+                reqForWrapper.hidden = false;
+                return;
+            }
+        }
+        reqForWrapper.hidden = true;
+    }
+
+    function openModal(serviceKey) {
+        const user = getUser();
+        if (!user) {
+            const alertMsg = isAr()
+                ? "من فضلك سجل الدخول أولاً لتتمكن من طلب خدمة."
+                : "Please log in first to request a service.";
+            alert(alertMsg);
+            window.location.href = "login.html";
+            return;
+        }
+
+        if (msgEl) msgEl.textContent = "";
+        if (form) form.reset();
+        if (reqService && serviceKey) reqService.value = serviceKey;
+        populateRequestFor(user);
+
+        if (modal) modal.classList.add("show");
+    }
+
+    function closeModal() {
+        if (modal) modal.classList.remove("show");
+    }
+
+    document.querySelectorAll(".request-btn").forEach(btn => {
+        btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            openModal(btn.dataset.service || "");
+        });
+    });
+
+    closeBtn?.addEventListener("click", closeModal);
+    cancelBtn?.addEventListener("click", closeModal);
+    modal?.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+    });
+
+    form?.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const user = getUser();
+        if (!user) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        const serviceVal = reqService ? reqService.value : "";
+        const dateVal = document.getElementById("reqDate")?.value || "";
+        const timeVal = document.getElementById("reqTime")?.value || "";
+        const addressVal = document.getElementById("reqAddress")?.value.trim() || "";
+        const notesVal = document.getElementById("reqNotes")?.value.trim() || "";
+        const targetEmail = (reqForWrapper && !reqForWrapper.hidden && reqFor?.value)
+            ? reqFor.value
+            : user.email;
+
+        if (!serviceVal || !dateVal || !timeVal || !addressVal) {
+            if (msgEl) {
+                msgEl.textContent = isAr()
+                    ? "من فضلك أكمل جميع الحقول المطلوبة."
+                    : "Please fill in all required fields.";
+            }
+            return;
+        }
+
+        const key = "elderCareServiceRequests";
+        let requests = [];
+        try {
+            requests = JSON.parse(localStorage.getItem(key) || "[]");
+            if (!Array.isArray(requests)) requests = [];
+        } catch (err) {
+            requests = [];
+        }
+
+        requests.push({
+            id: crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(),
+            service: serviceVal,
+            forEmail: targetEmail,
+            requestedBy: user.email,
+            date: dateVal,
+            time: timeVal,
+            address: addressVal,
+            notes: notesVal,
+            status: "pending",
+            createdAt: new Date().toISOString()
+        });
+
+        localStorage.setItem(key, JSON.stringify(requests));
+        closeModal();
+        showToast(
+            isAr()
+                ? "تم إرسال طلب الخدمة بنجاح!"
+                : "Service request submitted successfully!"
+        );
+    });
+});
+</script>
+</body>
+</html>

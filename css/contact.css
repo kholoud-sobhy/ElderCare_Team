@@ -1,0 +1,40 @@
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.contact-card h2 {
+  font-family: "Manrope", sans-serif;
+  color: var(--heading);
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.contact-card h3 { color: var(--heading); font-size: 18px; margin-bottom: 10px; }
+.contact-card p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+
+.contact-side { display: flex; flex-direction: column; gap: 20px; }
+
+.emergency-card .service-icon { margin-bottom: 18px; }
+
+.emergency-list { list-style: none; margin-top: 16px; display: grid; gap: 10px; }
+.emergency-list li {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--surface-2); border-radius: 10px; padding: 12px 14px;
+  color: var(--text); font-size: 14px;
+}
+.emergency-list strong { color: var(--danger); font-size: 20px; }
+
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; }
+}

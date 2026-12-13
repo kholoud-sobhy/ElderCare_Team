@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments | ElderCare</title>
+
+    <script src="./js/theme.js"></script>
+    <link rel="stylesheet" href="./css/appointments.css">
+    <link rel="stylesheet" href="./css/theme.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body data-roles="senior,family,caregiver">
+
+<div class="app-shell">
+
+    <header class="topbar">
+        <a href="dashboard.html" class="brand">
+            <span class="brand-icon">✳</span>
+            <span>ElderCare</span>
+        </a>
+
+        <div class="topbar-right">
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">☾</button>
+            <button type="button" class="icon-btn" data-lang-toggle aria-label="Change language">AR</button>
+            <a href="dashboard.html" class="back-link" data-i18n="app.back">← Dashboard</a>
+            <div class="user-avatar" id="userAvatar">U</div>
+            <div class="user-info">
+                <strong id="topUserName">User</strong>
+                <span id="topUserType">Account</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <section class="page-heading">
+            <div>
+                <span class="eyebrow" data-i18n="app.careOrg">CARE ORGANIZATION</span>
+                <h1><span data-i18n="app.title">Appointments</span><span class="heading-dot">.</span></h1>
+                <p data-i18n="app.subtitle">Keep every important visit organized and on track.</p>
+            </div>
+
+            <button class="primary-btn" id="addAppointmentBtn">
+                <span>＋</span> <span data-i18n="app.new">New Appointment</span>
+            </button>
+        </section>
+
+        <section class="welcome-strip">
+            <div>
+                <span class="strip-label" data-i18n="app.overview">YOUR CARE OVERVIEW</span>
+                <h2 data-i18n="app.everyVisit">Every visit matters.</h2>
+                <p data-i18n="app.stayOrganized">Stay organized, one appointment at a time.</p>
+            </div>
+            <div class="strip-decoration">✳</div>
+        </section>
+
+        <div class="owner-wrapper" id="ownerWrapper" hidden>
+            <label for="ownerSelect" data-i18n="app.managingFor">Managing appointments for</label>
+            <select id="ownerSelect"></select>
+        </div>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-icon purple">◷</div>
+                <span data-i18n="app.upcoming">Upcoming</span>
+                <strong id="upcomingCount">0</strong>
+                <small data-i18n="app.upcomingSub">Scheduled visits</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <span data-i18n="app.completed">Completed</span>
+                <strong id="completedCount">0</strong>
+                <small data-i18n="app.completedSub">Finished visits</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon orange">!</div>
+                <span data-i18n="app.cancelled">Cancelled</span>
+                <strong id="cancelledCount">0</strong>
+                <small data-i18n="app.cancelledSub">Cancelled visits</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon blue">▦</div>
+                <span data-i18n="app.totalLbl">Total</span>
+                <strong id="totalCount">0</strong>
+                <small data-i18n="app.totalSub">All appointments</small>
+            </article>
+        </section>
+
+        <section class="appointments-section">
+
+            <div class="section-header">
+                <div>
+                    <span class="eyebrow" data-i18n="app.schedule">YOUR SCHEDULE</span>
+                    <h2 data-i18n="app.all">All Appointments</h2>
+                </div>
+                <span class="appointment-total" id="appointmentTotal">0 appointments</span>
+            </div>
+
+            <div class="toolbar">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="searchInput" data-i18n-placeholder="app.searchPh"
+                           placeholder="Search doctor, clinic or specialty...">
+                </div>
+
+                <select id="statusFilter">
+                    <option value="all" data-i18n="app.allStatuses">All Statuses</option>
+                    <option value="upcoming" data-i18n="app.upcoming">Upcoming</option>
+                    <option value="completed" data-i18n="app.completed">Completed</option>
+                    <option value="cancelled" data-i18n="app.cancelled">Cancelled</option>
+                </select>
+
+                <select id="sortFilter">
+                    <option value="newest" data-i18n="app.newest">Newest first</option>
+                    <option value="oldest" data-i18n="app.oldest">Oldest first</option>
+                </select>
+            </div>
+
+            <div class="appointments-list" id="appointmentsList"></div>
+
+            <div class="empty-state" id="emptyState" hidden>
+                <div class="empty-icon">▦</div>
+                <h3 data-i18n="app.emptyTitle">No appointments found</h3>
+                <p data-i18n="app.emptyText">Your schedule is clear. Add an appointment to get started.</p>
+                <button class="primary-btn" id="emptyAddBtn" data-i18n="app.addBtn">+ Add Appointment</button>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            <span>✳ ElderCare</span>
+            <span data-i18n="app.footer">Making care easier, every day.</span>
+        </footer>
+    </main>
+</div>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal-overlay" id="appointmentModal">
+    <div class="modal-card">
+
+        <div class="modal-header">
+            <div>
+                <span class="eyebrow" data-i18n="app.details">APPOINTMENT DETAILS</span>
+                <h2 id="modalTitle">New Appointment</h2>
+            </div>
+            <button class="close-btn" id="closeModalBtn" aria-label="Close">×</button>
+        </div>
+
+        <form id="appointmentForm">
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label for="doctorName" data-i18n="f.doctor">Doctor / Provider Name *</label>
+                    <input type="text" id="doctorName" maxlength="100" required
+                           data-i18n-placeholder="f.doctorPh" placeholder="e.g. Dr. Ahmed Hassan">
+                </div>
+
+                <div class="form-group">
+                    <label for="specialty" data-i18n="f.specialty">Specialty *</label>
+                    <input type="text" id="specialty" maxlength="80" required
+                           data-i18n-placeholder="f.specialtyPh" placeholder="e.g. Cardiology">
+                </div>
+
+                <div class="form-group">
+                    <label for="clinicName" data-i18n="f.clinic">Clinic / Hospital *</label>
+                    <input type="text" id="clinicName" maxlength="120" required
+                           data-i18n-placeholder="f.clinicPh" placeholder="Clinic name">
+                </div>
+
+                <div class="form-group">
+                    <label for="appointmentDate" data-i18n="f.date">Date *</label>
+                    <input type="date" id="appointmentDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointmentTime" data-i18n="f.time">Time *</label>
+                    <input type="time" id="appointmentTime" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointmentType" data-i18n="f.type">Appointment Type</label>
+                    <select id="appointmentType">
+                        <option value="Check-up" data-i18n="type.checkup">Regular Check-up</option>
+                        <option value="Follow-up" data-i18n="type.followup">Follow-up</option>
+                        <option value="Consultation" data-i18n="type.consult">Consultation</option>
+                        <option value="Lab Test" data-i18n="type.lab">Lab Test</option>
+                        <option value="Other" data-i18n="type.other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointmentStatus" data-i18n="f.status">Status</label>
+                    <select id="appointmentStatus">
+                        <option value="upcoming" data-i18n="app.upcoming">Upcoming</option>
+                        <option value="completed" data-i18n="app.completed">Completed</option>
+                        <option value="cancelled" data-i18n="app.cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="appointmentLocation" data-i18n="f.location">Address / Location</label>
+                    <input type="text" id="appointmentLocation" maxlength="200"
+                           data-i18n-placeholder="f.locationPh" placeholder="Enter clinic address">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="appointmentNotes" data-i18n="f.notes">Additional Notes</label>
+                    <textarea id="appointmentNotes" rows="3" maxlength="500"
+                              data-i18n-placeholder="f.notesPh" placeholder="Add any useful information..."></textarea>
+                </div>
+
+            </div>
+
+            <p class="form-message" id="formMessage"></p>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelModalBtn" data-i18n="common.cancel">Cancel</button>
+                <button type="submit" class="primary-btn" id="saveAppointmentBtn">Save Appointment</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/access.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/connections.js"></script>
+<script src="js/notifications-service.js"></script>
+<script src="js/sos-core.js"></script>
+<script src="js/guide.js"></script>
+<script src="js/appointments.js"></script>
+</body>
+</html>
